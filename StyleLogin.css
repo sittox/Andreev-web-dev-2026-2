@@ -1,0 +1,72 @@
+.login-main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background-image: url("lunch.jpg");
+    background-size: cover;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.login-form h2 {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-form label {
+    font-size: 16px;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login-form .checkbox-label {
+    display: flex;
+    gap: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-form button[type="submit"] {
+    margin-top: 10px;
+    padding: 12px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #d1630f;
+    color: #fff;
+    cursor: pointer;
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 16px;
+    color: #2c2c2c;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #d1630f;
+}

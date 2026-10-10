@@ -1,6 +1,6 @@
 .dishes-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 10px;
 }
 
@@ -16,7 +16,7 @@
 }
 
 .dish:hover {
-    border: 2px solid tomato;
+    border: 2px solid #d1630f;
 }
 
 .dish:hover button {
@@ -49,13 +49,13 @@
     border-radius: 10px;
     cursor: pointer;
     border: none;
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Oswald';
     font-size: 16px;
 }
 
 @media (max-width: 800px) {
     .dishes-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
     }
 }
 

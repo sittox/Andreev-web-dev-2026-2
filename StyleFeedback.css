@@ -1,0 +1,90 @@
+body {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    color: #2c2c2c;
+    padding: 30px 20px;
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.back-btn {
+    color: #2c2c2c;
+    text-decoration: none;
+}
+
+.back-btn:hover{
+    color: #d1630f;
+}
+
+.feedback-intro h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.feedback-form h3 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.feedback-form input[type="text"],
+.feedback-form input[type="email"],
+.feedback-form select,
+.feedback-form textarea {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.feedback-form select {
+    background-color: #fff;
+}
+
+.feedback-form textarea {
+    resize: vertical;
+}
+
+.feedback-form fieldset {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.feedback-form .radio-label,
+.feedback-form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+.feedback-form button[type="submit"] {
+    margin-top: 10px;
+    padding: 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #d1630f;
+    color: #fff;
+    cursor: pointer;
+}

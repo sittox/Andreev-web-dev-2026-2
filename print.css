@@ -1,0 +1,17 @@
+@media print {
+    nav, footer,
+    .dish button,
+    .login-btn {
+        display: none;
+    }
+
+    body {
+        font-family: 'Oswald';
+        color: #000;
+        background: #fff;
+    }
+
+    .dish {
+        margin-bottom: 10mm;
+    }
+}

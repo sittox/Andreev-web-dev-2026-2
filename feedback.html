@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct – Обратная связь</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="StyleFeedback.css">
+</head>
+
+<body>
+    <main>
+        <section class="feedback-intro">
+            <a href="index.html" class="back-btn">Назад</a>
+            <h2>Форма обратной связи</h2>
+        </section>
+
+        <section class="feedback-section">
+            <form class="feedback-form" action="https://httpbin.org/post" method="POST" enctype="multipart/form-data">
+
+                <label for="fio">ФИО</label>
+                <input type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+
+                <fieldset>
+                    <legend>Откуда вы узнали о нас?</legend>
+                    <label class="radio-label">
+                        <input type="radio" name="source" value="advertising" checked>
+                        Реклама
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="source" value="friends">
+                        Друзья / знакомые
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="source" value="internet">
+                        Интернет
+                    </label>
+                </fieldset>
+
+                <label for="type">Тип обращения</label>
+                <select id="type" name="type">
+                    <option value="complaint">Жалоба</option>
+                    <option value="suggestion" selected>Предложение</option>
+                </select>
+
+                <label for="message">Текст сообщения</label>
+                <textarea id="message" name="message" rows="1" placeholder="Напишите ваше сообщение..." required></textarea>
+
+                <label for="file">Вложение</label>
+                <input type="file" id="file" name="attachment">
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="agree" value="yes" required>
+                    Даю согласие на обработку персональных данных
+                </label>
+
+                <button type="submit">Отправить</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

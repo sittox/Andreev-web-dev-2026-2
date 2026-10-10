@@ -40,6 +40,19 @@ nav a.active{
     color: #d1630f;
 }
 
+nav a.login-btn {
+    font-size: 16px;
+    margin-left: auto;
+    padding: 4px 18px;
+    background-color: #d1630f;
+    color: #fff;
+    border-radius: 8px;
+}
+
+nav a.login-btn:hover {
+    background-color: #d1630f;
+}
+
 main {
     padding: 0 60px;
 }
@@ -101,6 +114,19 @@ footer {
 footer a.phone {
     color: white;
     text-decoration: none;
+}
+
+footer a.phone:hover {
+    color: #d1630f;
+}
+
+footer a.feedback-btn {
+    color: rgb(144, 143, 143);
+    text-decoration: none;
+}
+
+footer a.feedback-btn:hover {
+    color: #d1630f;
 }
 
 @media (max-width:800px) {
