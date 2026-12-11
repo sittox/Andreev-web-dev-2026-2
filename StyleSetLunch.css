@@ -39,7 +39,7 @@
 
 .dish .weight {
     color: grey;
-    margin-top: 8px;
+    margin-top: auto;
 }
 
 .dish button {
@@ -69,6 +69,126 @@
     }
 
     .dishes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dish.selected {
+    border: 2px solid #d1630f;
+}
+
+/* Форма заказа */
+
+.order h2 {
+    text-align: center;
+}
+
+.order-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.order-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-col h3 {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.order-category {
+    margin-bottom: 18px;
+}
+
+.order-category h4 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.order-category .order-value {
+    font-size: 18px;
+}
+
+.order-category .total-price {
+    font-size: 22px;
+}
+
+.order .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: none;
+}
+
+.order .form-group label,
+.order .form-group legend {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.order input[type="text"],
+.order input[type="email"],
+.order input[type="tel"],
+.order input[type="time"],
+.order textarea {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.order input:focus,
+.order textarea:focus {
+    outline: none;
+    border-color: #d1630f;
+}
+
+.order textarea {
+    resize: vertical;
+}
+
+.order .hint {
+    font-size: 14px;
+    font-style: italic;
+    color: grey;
+}
+
+.order .checkbox-option,
+.order .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.order input[type="time"] {
+    max-width: 160px;
+}
+
+.order input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.order .submit-btn {
+    align-self: flex-start;
+    padding: 10px 40px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #d1630f;
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .order-columns {
         grid-template-columns: 1fr;
     }
 }
