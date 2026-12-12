@@ -192,3 +192,36 @@
         grid-template-columns: 1fr;
     }
 }
+.dish[hidden] {
+    display: none;
+}
+
+.dish img {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.filters button {
+    background: white;
+    font: inherit;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background: #fbdfc9;
+}
+
+.filters button.active {
+    background: #d1630f;
+    color: white;
+}

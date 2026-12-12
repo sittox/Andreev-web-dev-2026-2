@@ -1,16 +1,20 @@
 // выбрано сейчас
-const selected = { soup: null, main: null, drink: null };
+const selected = { soup: null, main: null, salad: null, drink: null, dessert: null };
 
 // если ничего не выбрано
 const emptyText = {
     soup: 'Блюдо не выбрано',
     main: 'Блюдо не выбрано',
+    salad: 'Блюдо не выбрано',
+    dessert: 'Десерт не выбран',
     drink: 'Напиток не выбран'
 };
 
 // Перерисовывает блок "Ваш заказ"
 function showOrder() {
-    const nothing = !selected.soup && !selected.main && !selected.drink;
+    const nothing = Object.values(selected).every(function (dish) {
+        return dish === null;
+    });
 
     document.getElementById('order-empty').hidden = !nothing;
     document.getElementById('order-details').hidden = nothing;
