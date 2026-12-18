@@ -317,3 +317,48 @@
     }
 }
 
+
+#panel {
+    position: sticky;
+    bottom: 0;
+    padding: 18px;
+    background: white;
+    box-shadow: 0 -3px 15px #0002;
+    text-align: center;
+    font-size: 20px;
+}
+
+#checkout, .history button, #modal button {
+    display: inline-block;
+    margin: 4px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #f1eee9;
+    color: #222;
+    cursor: pointer;
+    text-decoration: none;
+    font: inherit;
+}
+
+#checkout[href], .history button:hover, #modal .submit-btn {
+    background: #ad4600;
+    color: white;
+}
+
+#checkout:not([href]) {
+    color: #777;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    header, main, footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    header h1 {
+        font-size: 40px;
+    }
+}
+

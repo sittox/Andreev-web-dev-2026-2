@@ -1,78 +1,104 @@
-// выбрано сейчас
-const selected = { soup: null, main: null, salad: null, drink: null, dessert: null };
+const cart = document.getElementById('cart');
+const form = document.querySelector('.order-form');
+let dishes = [];
+let selected = {};
 
-// если ничего не выбрано
-const emptyText = {
-    soup: 'Блюдо не выбрано',
-    main: 'Блюдо не выбрано',
-    salad: 'Блюдо не выбрано',
-    dessert: 'Десерт не выбран',
-    drink: 'Напиток не выбран'
-};
-
-// Перерисовывает блок "Ваш заказ"
 function showOrder() {
-    const nothing = Object.values(selected).every(function (dish) {
-        return dish === null;
-    });
-
-    document.getElementById('order-empty').hidden = !nothing;
-    document.getElementById('order-details').hidden = nothing;
-
     let total = 0;
+    const list = Object.values(selected);
+    for (const dish of list) total += dish.price;
+    document.getElementById('order-total-price').textContent = total + ' ₽';
 
-    for (const category in selected) {
-        const dish = selected[category];
-        const text = document.getElementById('text-' + category);
-        const input = document.getElementById('input-' + category);
+    if (cart) {
+        cart.replaceChildren();
+        renderDishes(list, cart);
+        document.getElementById('empty').hidden = list.length > 0;
+        for (const category in fields) {
+            const dish = selected[category];
+            const text = document.getElementById('text-' + category);
+            const empty = category === 'main' ? 'Не выбрано' : 'Не выбран';
+            text.textContent = dish ? dish.name + ' ' + dish.price + ' ₽' : empty;
+        }
+    } else {
+        document.getElementById('panel').hidden = list.length === 0;
+        const link = document.getElementById('checkout');
+        if (checkLunch(selected)) link.removeAttribute('href');
+        else link.href = 'checkout.html';
 
-        if (dish) {
-            text.textContent = dish.name + ' ' + dish.price + '₽';
-            input.value = dish.keyword;   // уходит на сервер
-            total = total + dish.price;
-        } else {
-            text.textContent = emptyText[category];
-            input.value = '';
+        const ids = list.map(dish => dish.id);
+        for (const card of document.querySelectorAll('.dish')) {
+            card.classList.toggle('selected', ids.includes(Number(card.dataset.id)));
         }
     }
-
-    document.getElementById('order-total-price').textContent = total + '₽';
 }
 
-// клик по кнопке "Добавить"
-document.addEventListener('click', function (event) {
-    const card = event.target.closest('.dish');
-
-    if (!card || event.target.tagName !== 'BUTTON') {
-        return;
+function restoreOrder() {
+    const ids = JSON.parse(localStorage.getItem('lunch') || '[]');
+    selected = {};
+    for (const dish of dishes) {
+        if (ids.includes(dish.id)) selected[dish.category] = dish;
     }
+    showOrder();
+}
 
-    // находим блюдо в массиве
-    const dish = dishes.find(function (d) {
-        return d.keyword === card.dataset.dish;
-    });
+document.addEventListener('click', function (event) {
+    const button = event.target.closest('.dish button');
+    if (!button) return;
+    const id = Number(button.closest('.dish').dataset.id);
+    const dish = dishes.find(item => item.id === id);
+    if (cart) delete selected[dish.category];
+    else selected[dish.category] = dish;
 
-    selected[dish.category] = dish;
-
-    // рамка: снимаем со всех карточек этой категории и ставим на нажатую
-    const cards = document.querySelectorAll('[data-category="' + dish.category + '"] .dish');
-    cards.forEach(function (c) {
-        c.classList.remove('selected');
-    });
-    card.classList.add('selected');
-
+    const ids = Object.values(selected).map(item => item.id);
+    if (ids.length) localStorage.setItem('lunch', JSON.stringify(ids));
+    else localStorage.removeItem('lunch');
     showOrder();
 });
 
-// Время доставки: поле доступно, только если выбрано "К указанному времени"
-const timeInput = document.getElementById('delivery-time');
+async function sendOrder(event) {
+    event.preventDefault();
+    const message = checkLunch(selected);
+    if (message) return showNotification(message);
+    if (!form.reportValidity()) return;
 
-document.querySelectorAll('input[name="delivery_type"]').forEach(function (radio) {
-    radio.addEventListener('change', function () {
-        const byTime = document.querySelector('input[name="delivery_type"]:checked').value === 'by_time';
-        timeInput.disabled = !byTime;
-        timeInput.required = byTime;
-    });
-});
+    const data = Object.fromEntries(new FormData(form));
+    data.subscribe = Number(form.elements.subscribe.checked);
+    for (const category in selected) {
+        data[fields[category]] = selected[category].id;
+    }
 
-showOrder();
+    const submit = form.querySelector('button');
+    submit.disabled = true;
+    try {
+        await request('orders', 'POST', data);
+        localStorage.removeItem('lunch');
+        restoreOrder();
+        form.reset();
+        setupTime(form);
+        showNotification('Заказ успешно оформлен');
+    } catch (error) {
+        showNotification('Ошибка оформления заказа. ' + error.message);
+    } finally {
+        submit.disabled = false;
+    }
+}
+
+async function start() {
+    if (form) {
+        setupTime(form);
+        form.onsubmit = sendOrder;
+    }
+    try {
+        dishes = await loadDishes();
+        if (!cart) renderDishes(dishes);
+        restoreOrder();
+    } catch (error) {
+        showNotification('Не удалось загрузить меню. ' + error.message);
+    }
+}
+
+window.onpageshow = function (event) {
+    if (event.persisted) restoreOrder();
+};
+window.onstorage = restoreOrder;
+start();

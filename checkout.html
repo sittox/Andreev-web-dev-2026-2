@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct | Оформить заказ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="StyleSetLunch.css">
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html">О нас</a>
+            <a href="SetLunch.html">Собрать ланч</a>
+            <a href="checkout.html" class="active">Оформить заказ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Состав заказа</h2>
+            <p id="empty" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="SetLunch.html">Собрать ланч</a>.</p>
+            <div class="dishes-grid" id="cart"></div>
+        </section>
+        <section class="order">
+            <h2>Оформление заказа</h2>
+
+            <form class="order-form" novalidate>
+                <div class="order-columns">
+
+                    <div class="order-col">
+                        <h3>Ваш заказ</h3>
+
+
+                        <div id="order-details">
+                            <div class="order-category">
+                                <h4>Суп</h4>
+                                <p class="order-value" id="text-soup"></p>
+                            </div>
+                            <div class="order-category">
+                                <h4>Главное блюдо</h4>
+                                <p class="order-value" id="text-main"></p>
+                            </div>
+                            <div class="order-category">
+                                <h4>Салат или стартер</h4>
+                                <p class="order-value" id="text-salad"></p>
+                            </div>
+                            <div class="order-category">
+                                <h4>Напиток</h4>
+                                <p class="order-value" id="text-drink"></p>
+                            </div>
+                            <div class="order-category">
+                                <h4>Десерт</h4>
+                                <p class="order-value" id="text-dessert"></p>
+                            </div>
+                            <div class="order-category">
+                                <h4>Стоимость заказа</h4>
+                                <p class="total-price" id="order-total-price"></p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="comment">Комментарии к заказу</label>
+                            <textarea id="comment" name="comment" rows="1"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="order-col">
+                        <h3>Ваши данные</h3>
+
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" name="full_name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="subscribe" checked>
+                            Получать информацию о скидках и акциях
+                        </label>
+
+                        <div class="form-group">
+                            <label for="phone">Номер телефона</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Адрес доставки</label>
+                            <input type="text" id="address" name="delivery_address" required>
+                            <small class="hint">Доставка осуществляется только по Москве</small>
+                        </div>
+
+                        <fieldset class="form-group delivery">
+                            <legend>Время доставки:</legend>
+
+                            <label class="radio-option">
+                                <input type="radio" name="delivery_type" value="now" checked>
+                                Как можно скорее
+                            </label>
+
+                            <label class="radio-option">
+                                <input type="radio" name="delivery_type" value="by_time">
+                                К указанному времени
+                            </label>
+
+                            <input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00" step="300" disabled>
+                            <small class="hint">Доставка осуществляется с 7:00 до 23:00</small>
+                        </fieldset>
+
+                        <button type="submit" class="submit-btn">Заказать</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Наш номер телефона: <a class="phone" href="tel:+79991255577">+7-999-125-55-77</a></p>
+        <a href="feedback.html" class="feedback-btn">Обратная связь</a>
+    </footer>
+
+    <script src="dishes.js"></script>
+    <script src="validation.js"></script>
+    <script src="render.js"></script>
+    <script src="order.js"></script>
+</body>
+</html>

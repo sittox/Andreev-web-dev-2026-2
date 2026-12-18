@@ -1,8 +1,3 @@
-const form = document.querySelector('.order-form');
-
-// Сначала проверяем состав ланча, затем поля формы.
-form.noValidate = true;
-
 function checkLunch(order) {
     if (!order.soup && !order.main && !order.salad && !order.drink && !order.dessert) {
         return 'Ничего не выбрано. Выберите блюда для заказа';
@@ -48,15 +43,4 @@ function showNotification(message) {
     document.body.append(dialog);
     dialog.showModal();
 }
-
-form.addEventListener('submit', function (event) {
-    const message = checkLunch(selected);
-
-    if (message) {
-        event.preventDefault();
-        showNotification(message);
-    } else if (!form.reportValidity()) {
-        event.preventDefault();
-    }
-});
 

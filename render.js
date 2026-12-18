@@ -1,8 +1,8 @@
 // 1. Сортируем копию массива по названию (по алфавиту)
 // 2. Для каждого блюда создаём карточку и добавляем её в нужную секцию
 
-function renderDishes() {
-    const sorted = dishes.slice().sort(function (a, b) {
+function renderDishes(list, cart) {
+    const sorted = list.slice().sort(function (a, b) {
         return a.name.localeCompare(b.name, 'ru');
     });
 
@@ -10,6 +10,7 @@ function renderDishes() {
         const card = document.createElement('div');
         card.className = 'dish';
         card.dataset.dish = dish.keyword;
+        card.dataset.id = dish.id;
         card.dataset.kind = dish.kind;
 
         card.innerHTML =
@@ -17,9 +18,9 @@ function renderDishes() {
             '<p class="price">' + dish.price + '₽</p>' +
             '<p class="name">' + dish.name + '</p>' +
             '<p class="weight">' + dish.count + '</p>' +
-            '<button type="button">Добавить</button>';
+            '<button type="button">' + (cart ? 'Удалить' : 'Добавить') + '</button>';
 
-        const section = document.querySelector('[data-category="' + dish.category + '"]');
+        const section = cart || document.querySelector('[data-category="' + dish.category + '"]');
         section.append(card);
     }
 }

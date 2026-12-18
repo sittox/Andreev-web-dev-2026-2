@@ -20,7 +20,7 @@
         <nav>
             <a href="index.html">О нас</a>
             <a href="SetLunch.html" class="active">Собрать ланч</a>
-            <a href="#">Заказы</a>
+            <a href="checkout.html">Оформить заказ</a>
         </nav>
     </header>
 
@@ -157,108 +157,10 @@
             <div class="dishes-grid" data-category="dessert"></div>
         </section>
 
-        <section class="order">
-            <h2>Сделать заказ</h2>
-
-            <form action="https://httpbin.org/post" method="POST" class="order-form">
-                <!-- keyword выбранных блюд уходит на сервер через скрытые поля -->
-                <input type="hidden" name="soup" id="input-soup">
-                <input type="hidden" name="main" id="input-main">
-                <input type="hidden" name="salad" id="input-salad">
-                <input type="hidden" name="drink" id="input-drink">
-                <input type="hidden" name="dessert" id="input-dessert">
-
-                <div class="order-columns">
-
-                    <div class="order-col">
-                        <h3>Ваш заказ</h3>
-
-                        <p id="order-empty">Ничего не выбрано</p>
-
-                        <div id="order-details" hidden>
-                            <div class="order-category">
-                                <h4>Суп</h4>
-                                <p class="order-value" id="text-soup"></p>
-                            </div>
-                            <div class="order-category">
-                                <h4>Главное блюдо</h4>
-                                <p class="order-value" id="text-main"></p>
-                            </div>
-                            <div class="order-category">
-                                <h4>Салат или стартер</h4>
-                                <p class="order-value" id="text-salad"></p>
-                            </div>
-                            <div class="order-category">
-                                <h4>Напиток</h4>
-                                <p class="order-value" id="text-drink"></p>
-                            </div>
-                            <div class="order-category">
-                                <h4>Десерт</h4>
-                                <p class="order-value" id="text-dessert"></p>
-                            </div>
-                            <div class="order-category">
-                                <h4>Стоимость заказа</h4>
-                                <p class="total-price" id="order-total-price"></p>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="comment">Комментарии к заказу</label>
-                            <textarea id="comment" name="comment" rows="1"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="order-col">
-                        <h3>Ваши данные</h3>
-
-                        <div class="form-group">
-                            <label for="name">Имя</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <label class="checkbox-option">
-                            <input type="checkbox" name="newsletter" checked>
-                            Получать информацию о скидках и акциях
-                        </label>
-
-                        <div class="form-group">
-                            <label for="phone">Номер телефона</label>
-                            <input type="tel" id="phone" name="phone" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="address">Адрес доставки</label>
-                            <input type="text" id="address" name="address" required>
-                            <small class="hint">Доставка осуществляется только по Москве</small>
-                        </div>
-
-                        <fieldset class="form-group delivery">
-                            <legend>Время доставки:</legend>
-
-                            <label class="radio-option">
-                                <input type="radio" name="delivery_type" value="asap" checked>
-                                Как можно скорее
-                            </label>
-
-                            <label class="radio-option">
-                                <input type="radio" name="delivery_type" value="by_time">
-                                К указанному времени
-                            </label>
-
-                            <input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00" disabled>
-                            <small class="hint">Доставка осуществляется с 7:00 до 23:00</small>
-                        </fieldset>
-
-                        <button type="submit" class="submit-btn">Заказать</button>
-                    </div>
-                </div>
-            </form>
-        </section>
+        <div id="panel" hidden>
+            Стоимость заказа <strong id="order-total-price"></strong>
+            <a id="checkout">Перейти к оформлению</a>
+        </div>
     </main>
 
     <footer>
@@ -267,9 +169,8 @@
     </footer>
 
     <script src="dishes.js"></script>
+    <script src="validation.js"></script>
     <script src="render.js"></script>
     <script src="order.js"></script>
-    <script src="validation.js"></script>
-    <script>loadDishes();</script>
 </body>
 </html>
