@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct | Заказы</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="StyleSetLunch.css">
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html">О нас</a>
+            <a href="SetLunch.html">Собрать ланч</a>
+            <a href="checkout.html">Оформить заказ</a>
+            <a href="orders.html" class="active">Заказы</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Заказы</h2>
+        <div class="history">
+            <table>
+                <thead>
+                    <tr><th>№</th><th>Дата оформления</th><th>Состав заказа</th>
+                        <th>Стоимость</th><th>Время доставки</th><th>Действия</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p id="empty" hidden>Заказов пока нет</p>
+        </div>
+        <dialog id="modal" class="order">
+            <button type="button" class="close" aria-label="Закрыть">×</button>
+            <h2 id="title"></h2>
+            <p id="info"></p>
+            <form>
+                <div id="fields">
+                    <label>Имя<input name="full_name" type="text" required></label>
+                    <label>Email<input name="email" type="email" required></label>
+                    <label>Телефон<input name="phone" type="tel" required></label>
+                    <label>Адрес доставки<input name="delivery_address" type="text" required></label>
+                    <label>Тип доставки
+                        <select name="delivery_type">
+                            <option value="now">Как можно скорее</option>
+                            <option value="by_time">К указанному времени</option>
+                        </select>
+                    </label>
+                    <label>Время доставки<input name="delivery_time" type="time" min="07:00" max="23:00" step="300"></label>
+                    <label>Комментарий<textarea name="comment"></textarea></label>
+                </div>
+                <button type="submit" class="submit-btn">Сохранить</button>
+                <button type="button" id="cancel">Отмена</button>
+            </form>
+        </dialog>
+
+    </main>
+
+    <footer>
+        <p>Наш номер телефона: <a class="phone" href="tel:+79991255577">+7-999-125-55-77</a></p>
+        <a href="feedback.html" class="feedback-btn">Обратная связь</a>
+    </footer>
+
+    <script src="dishes.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>

@@ -351,6 +351,61 @@
     cursor: not-allowed;
 }
 
+.history {
+    overflow-x: auto;
+    margin: 24px 0;
+}
+
+.history table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history td, .history th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+#modal {
+    margin: auto;
+    width: min(460px, 94%);
+    padding: 24px;
+    border: none;
+    border-radius: 12px;
+}
+
+#modal::backdrop {
+    background: #0006;
+}
+
+#modal .close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 22px;
+}
+
+#modal #cancel[hidden] {
+    display: none;
+}
+
+#modal label, #modal select {
+    display: block;
+    margin: 8px 0;
+    width: 100%;
+}
+
+#modal select {
+    padding: 8px;
+}
+
+#info {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin: 16px 0;
+}
+
 @media (max-width: 600px) {
     header, main, footer {
         padding-left: 16px;
@@ -362,3 +417,8 @@
     }
 }
 
+#fields input, #fields textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
