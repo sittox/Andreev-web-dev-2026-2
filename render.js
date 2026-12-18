@@ -13,7 +13,7 @@ function renderDishes() {
         card.dataset.kind = dish.kind;
 
         card.innerHTML =
-            '<img src="' + dish.image + '.jpg" alt="' + dish.name + '">' +
+            '<img src="' + dish.image + '" alt="' + dish.name + '">' +
             '<p class="price">' + dish.price + '₽</p>' +
             '<p class="name">' + dish.name + '</p>' +
             '<p class="weight">' + dish.count + '</p>' +
@@ -24,7 +24,7 @@ function renderDishes() {
     }
 }
 
-renderDishes();
+
 // У каждой категории свои фильтры. Карточки остаются на странице.
 for (const filters of document.querySelectorAll('.filters')) {
     const grid = filters.nextElementSibling;
