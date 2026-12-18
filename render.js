@@ -25,8 +25,6 @@ function renderDishes() {
 }
 
 renderDishes();
-
-
 // У каждой категории свои фильтры. Карточки остаются на странице.
 for (const filters of document.querySelectorAll('.filters')) {
     const grid = filters.nextElementSibling;

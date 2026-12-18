@@ -210,6 +210,7 @@
 
 .filters button {
     background: white;
+
     font: inherit;
     border: none;
     padding: 6px 12px;
@@ -218,10 +219,101 @@
 }
 
 .filters button:hover {
-    background: #fbdfc9;
+    background: #fadfc9;
 }
 
 .filters button.active {
     background: #d1630f;
     color: white;
 }
+
+.combos h2 {
+    text-align: center;
+}
+
+.combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 12px;
+    margin: 30px 0;
+}
+
+.combo {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.combo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 16px;
+    text-align: center;
+}
+
+.combo-item small {
+    font-size: 14px;
+    font-style: italic;
+}
+
+.combo-item img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    transition: transform 0.25s;
+}
+
+.combo-item img:hover {
+    transform: translateY(-6px) scale(1.15);
+}
+
+.notification {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(360px, 90%);
+    padding: 32px;
+    text-align: center;
+    border: 1px solid #222;
+    box-sizing: border-box;
+}
+
+.notification::backdrop {
+    background: rgb(0 0 0 / 35%);
+}
+
+.notification button {
+    margin-top: 20px;
+    padding: 8px 32px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: white;
+    color: #222;
+    cursor: pointer;
+    font: inherit;
+}
+
+.notification button:hover {
+    background: #ad4600;
+    color: white;
+}
+
+@media (max-width: 1050px) {
+    .combo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 740px) {
+    .combo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .combo {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+}
+
